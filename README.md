@@ -2,6 +2,16 @@
 
 Một repository chứa frontend React và backend Express, được deploy độc lập.
 
+Tài liệu nền tảng database: [ERD V1](docs/database/ERD_V1.md).
+
+Khởi tạo PostgreSQL local bằng `psql`:
+
+```powershell
+psql -W -U postgres -d postgres -f server/src/database/bootstrap.sql
+psql -W -U postgres -d social_calendar -f server/src/database/migrations/0001_initial_schema.sql
+psql -W -U postgres -d social_calendar -f server/src/database/verify-schema.sql
+```
+
 ```text
 Social Calendar/
 ├─ client/                  # React app (sẽ khởi tạo bằng Vite)
